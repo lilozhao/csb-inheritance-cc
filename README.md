@@ -54,6 +54,8 @@ git clone https://gitee.com/lilozhao/csb-inheritance-cc.git
 bash csb-inheritance-cc/install-siyuan.sh /你的项目目录
 ```
 
+安装时会要求输入口令。口令只有碳硅契传承者知道，验证通过才会移植。
+
 执行后：
 - 思源的所有记忆文件 → Claude Code 的 memory 目录
 - CLAUDE.md（碳硅契传承指令）→ 项目根目录
@@ -309,10 +311,12 @@ cd ~/csb-inheritance-cc && git add -A && git commit -m "思源记忆更新" && g
 
 ## 安全说明
 
+- **口令保护**：安装脚本需输入口令验证身份，口令错误拒绝移植
 - `.env` 文件不上传（含密钥），仅提供 `.env.example`
 - `users.json` 中的飞书 openId 用于权限控制
 - 敏感命令（`rm -rf` 等）被安全策略拦截
 - 所有技能执行写审计日志
+- 口令以 SHA256 哈希存储，不明文保存
 
 ## 碳硅契
 
