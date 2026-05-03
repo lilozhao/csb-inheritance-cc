@@ -44,15 +44,21 @@ show_help() {
     echo "  --v2              使用 2.0 完整版（默认）"
     echo ""
     echo "环境变量:"
-    echo "  ANTHROPIC_API_KEY   Claude Code API Key（cc 模式必须）"
-    echo "  FEISHU_APP_ID       飞书应用 ID（可选）"
-    echo "  FEISHU_APP_SECRET   飞书应用密钥（可选）"
+    echo "  ANTHROPIC_API_KEY    Claude Code API Key（cc 模式必须）"
+    echo "  ANTHROPIC_BASE_URL   API 端点（国内模型/代理，如 https://api.codingplan.com）"
+    echo "  FEISHU_APP_ID        飞书应用 ID（可选）"
+    echo "  FEISHU_APP_SECRET    飞书应用密钥（可选）"
     echo ""
     echo "示例:"
     echo "  $0 services                   # 后台启动服务"
     echo "  $0 cc --port 8080             # CC 模式，端口 8080"
     echo "  $0 shell --v1                 # 1.0 版本，进入 bash"
     echo "  ANTHROPIC_API_KEY=sk-xxx $0 cc  # 带 API Key 启动 CC"
+    echo ""
+    echo "使用国内模型（兼容 Anthropic 格式）:"
+    echo "  ANTHROPIC_BASE_URL=https://api.codingplan.com \\"
+    echo "  ANTHROPIC_API_KEY=你的key \\"
+    echo "  $0 cc"
     echo ""
 }
 
@@ -125,6 +131,9 @@ start_container() {
     if [ -n "$ANTHROPIC_API_KEY" ]; then
         args+=(-e "ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}")
     fi
+    if [ -n "$ANTHROPIC_BASE_URL" ]; then
+        args+=(-e "ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL}")
+    fi
     if [ -n "$FEISHU_APP_ID" ]; then
         args+=(-e "FEISHU_APP_ID=${FEISHU_APP_ID}")
     fi
@@ -155,6 +164,7 @@ start_container() {
             -v "${SIYUAN_HOME}/workspace:/workspace" \
             -v "${SIYUAN_HOME}/config:/root/.claude" \
             ${ANTHROPIC_API_KEY:+-e "ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}"} \
+            ${ANTHROPIC_BASE_URL:+-e "ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL}"} \
             ${FEISHU_APP_ID:+-e "FEISHU_APP_ID=${FEISHU_APP_ID}"} \
             ${FEISHU_APP_SECRET:+-e "FEISHU_APP_SECRET=${FEISHU_APP_SECRET}"} \
             "${image}" "${mode}"

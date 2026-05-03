@@ -50,6 +50,7 @@ RUN chmod +x /app/start-full.sh /app/entrypoint.sh
 ENV NODE_ENV=production
 ENV A2A_PORT=3600
 ENV ANTHROPIC_API_KEY=""
+ENV ANTHROPIC_BASE_URL=""
 
 # 暴露端口
 EXPOSE 3600

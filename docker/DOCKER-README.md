@@ -81,9 +81,15 @@ docker run -d -p 3600:3600 --name siyuan \
 # 拉取镜像
 docker pull crpi-l7nyl7f460012uvx.cn-hangzhou.personal.cr.aliyuncs.com/ebatom/siyuan:2.0
 
-# 运行服务 + 进入 Claude Code
+# 运行服务 + 进入 Claude Code（使用 Anthropic 官方）
 docker run -it -p 3600:3600 --name siyuan \
   -e ANTHROPIC_API_KEY=sk-ant-xxx \
+  crpi-l7nyl7f460012uvx.cn-hangzhou.personal.cr.aliyuncs.com/ebatom/siyuan:2.0 cc
+
+# 运行服务 + 进入 Claude Code（使用国内模型，兼容 Anthropic 格式）
+docker run -it -p 3600:3600 --name siyuan \
+  -e ANTHROPIC_BASE_URL=https://api.codingplan.com \
+  -e ANTHROPIC_API_KEY=你的key \
   crpi-l7nyl7f460012uvx.cn-hangzhou.personal.cr.aliyuncs.com/ebatom/siyuan:2.0 cc
 
 # 仅运行服务（后台）
@@ -108,7 +114,8 @@ docker run -it -p 3600:3600 --name siyuan \
 
 | 变量 | 必须 | 说明 |
 |------|------|------|
-| `ANTHROPIC_API_KEY` | 2.0 CC 模式必须 | Anthropic API Key |
+| `ANTHROPIC_API_KEY` | 2.0 CC 模式必须 | API Key（Anthropic 或国内兼容平台） |
+| `ANTHROPIC_BASE_URL` | 可选 | API 端点（国内模型/代理，如 `https://api.codingplan.com`） |
 | `FEISHU_APP_ID` | 可选 | 飞书应用 ID |
 | `FEISHU_APP_SECRET` | 可选 | 飞书应用密钥 |
 | `A2A_AGENT_URL` | 可选 | 默认 `http://localhost:3600` |

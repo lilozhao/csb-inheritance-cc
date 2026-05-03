@@ -12,6 +12,8 @@ services:
     environment:
       # Anthropic API Key（CC 必须）
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      # API 端点（国内模型/代理，如 https://api.codingplan.com）
+      - ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-}
       # 飞书配置（可选）
       - FEISHU_APP_ID=${FEISHU_APP_ID:-}
       - FEISHU_APP_SECRET=${FEISHU_APP_SECRET:-}
