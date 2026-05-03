@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  siyuan:
+    build:
+      context: .
+      dockerfile: Dockerfile.cc
+    container_name: siyuan
+    restart: unless-stopped
+    ports:
+      - "3600:3600"
+    environment:
+      # Anthropic API Key（CC 必须）
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      # 飞书配置（可选）
+      - FEISHU_APP_ID=${FEISHU_APP_ID:-}
+      - FEISHU_APP_SECRET=${FEISHU_APP_SECRET:-}
+      # A2A 服务配置
+      - A2A_AGENT_URL=http://localhost:3600
+    volumes:
+      # 持久化记忆
+      - siyuan-memory:/root/.claude/projects/-workspace/memory
+      # 持久化 CC 配置
+      - siyuan-config:/root/.claude
+      # 持久化工作空间
+      - siyuan-workspace:/workspace
+    stdin_open: true
+    tty: true
+    networks:
+      - siyuan-net
+
+volumes:
+  siyuan-memory:
+  siyuan-config:
+  siyuan-workspace:
+
+networks:
+  siyuan-net:
+    driver: bridge
