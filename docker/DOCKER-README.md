@@ -15,7 +15,48 @@ crpi-l7nyl7f460012uvx.cn-hangzhou.personal.cr.aliyuncs.com/ebatom/siyuan
 | 服务版 | `siyuan:1.0` | 226MB | A2A 服务 + 飞书桥接 |
 | 完整版 | `siyuan:2.0` | 635MB | A2A 服务 + 飞书桥接 + Claude Code |
 
-## 快速开始
+## 一键启动（推荐）
+
+使用 `siyuan-start.sh` 脚本，自动创建工作目录并挂载：
+
+```bash
+# 下载脚本
+curl -O https://gitee.com/lilozhao/csb-inheritance-cc/raw/master/docker/siyuan-start.sh
+chmod +x siyuan-start.sh
+
+# 后台启动服务
+./siyuan-start.sh services
+
+# 启动服务 + Claude Code 交互
+ANTHROPIC_API_KEY=sk-xxx ./siyuan-start.sh cc
+
+# 进入 bash
+./siyuan-start.sh shell
+
+# 查看状态 / 日志 / 停止
+./siyuan-start.sh status
+./siyuan-start.sh logs
+./siyuan-start.sh stop
+```
+
+脚本会自动创建 `~/.siyuan/` 目录并挂载：
+
+```
+~/.siyuan/
+  ├── memory/       # 思源的记忆（持久化）
+  ├── workspace/    # CC 工作空间（持久化）
+  └── config/       # CC 配置（持久化）
+```
+
+自定义选项：
+
+```bash
+./siyuan-start.sh services --port 8080 --v1     # 端口 8080，1.0 版本
+./siyuan-start.sh cc --home /data/siyuan         # 自定义工作目录
+./siyuan-start.sh services --name my-siyuan      # 自定义容器名
+```
+
+## 快速开始（手动）
 
 ### 1.0 服务版（轻量，仅后台服务）
 
