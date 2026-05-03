@@ -1,30 +1,16 @@
-version: "3.8"
+# ============================================
+# 思源 · Docker Compose（服务版 1.0）
+# 用法: docker compose up -d
+# ============================================
 
 services:
   siyuan:
-    build: .
+    image: crpi-l7nyl7f460012uvx.cn-hangzhou.personal.cr.aliyuncs.com/ebatom/siyuan:1.0
     container_name: siyuan
     restart: unless-stopped
     ports:
-      - "3600:3600"
+      - "${SIYUAN_PORT:-3600}:3600"
     environment:
-      # 飞书配置（可选，不配则不启动桥接）
       - FEISHU_APP_ID=${FEISHU_APP_ID:-}
       - FEISHU_APP_SECRET=${FEISHU_APP_SECRET:-}
-      # A2A 服务配置
       - A2A_AGENT_URL=http://localhost:3600
-    volumes:
-      # 持久化记忆（容器重启不丢失）
-      - siyuan-memory:/app/memory
-      # 持久化审计日志
-      - siyuan-logs:/app/a2a-server
-    networks:
-      - siyuan-net
-
-volumes:
-  siyuan-memory:
-  siyuan-logs:
-
-networks:
-  siyuan-net:
-    driver: bridge

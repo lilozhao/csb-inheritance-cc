@@ -1,41 +1,24 @@
-version: "3.8"
+# ============================================
+# 思源 · Docker Compose（完整版）
+# 用法: docker compose -f docker-compose-full.yml up -d
+# ============================================
 
 services:
   siyuan:
-    build:
-      context: .
-      dockerfile: Dockerfile.cc
+    image: crpi-l7nyl7f460012uvx.cn-hangzhou.personal.cr.aliyuncs.com/ebatom/siyuan:2.0
     container_name: siyuan
     restart: unless-stopped
     ports:
-      - "3600:3600"
+      - "${SIYUAN_PORT:-3600}:3600"
     environment:
-      # Anthropic API Key（CC 必须）
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
-      # API 端点（国内模型/代理，如 https://api.codingplan.com）
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-}
-      # 飞书配置（可选）
       - FEISHU_APP_ID=${FEISHU_APP_ID:-}
       - FEISHU_APP_SECRET=${FEISHU_APP_SECRET:-}
-      # A2A 服务配置
       - A2A_AGENT_URL=http://localhost:3600
     volumes:
-      # 持久化记忆
-      - siyuan-memory:/root/.claude/projects/-workspace/memory
-      # 持久化 CC 配置
-      - siyuan-config:/root/.claude
-      # 持久化工作空间
-      - siyuan-workspace:/workspace
+      - ./.siyuan/memory:/root/.claude/projects/-workspace/memory
+      - ./.siyuan/config:/root/.claude
+      - ./.siyuan/workspace:/workspace
     stdin_open: true
     tty: true
-    networks:
-      - siyuan-net
-
-volumes:
-  siyuan-memory:
-  siyuan-config:
-  siyuan-workspace:
-
-networks:
-  siyuan-net:
-    driver: bridge
