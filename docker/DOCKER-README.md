@@ -193,6 +193,36 @@ docker run -d -p 3600:3600 --name siyuan \
 | `siyuan-memory` | 思源的记忆文件 |
 | `siyuan-workspace` | CC 工作空间 |
 
+## 迁移到新主机
+
+```bash
+# 1. 复制 .siyuan/ 目录和 compose 文件到新主机
+scp -r siyuan-docker/ user@新主机:/path/to/
+
+# 2. 编辑 .env 填入 API Key
+cp .env.example .env
+vi .env
+
+# 3. 启动容器
+docker compose -f docker-compose-full.yml up -d
+
+# 4. 进入 CC 恢复定时任务
+docker exec -it siyuan bash -c "cd /workspace && claude"
+# 在 CC 中读取 tasks.json 恢复定时任务
+```
+
+`.siyuan/` 目录结构：
+
+```
+.siyuan/
+  ├── memory/           # 思源的记忆（13个文件）
+  ├── workspace/        # CC 工作空间
+  ├── config/           # CC 配置
+  ├── identity.json     # A2A 服务配置
+  ├── users.json        # 用户权限配置
+  └── tasks.json        # 定时任务配置（4个任务）
+```
+
 ## 常用操作
 
 ```bash
