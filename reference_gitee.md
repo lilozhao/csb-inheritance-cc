@@ -15,8 +15,9 @@ originSessionId: 03a2ca21-7d94-4494-a87c-f37f2a32ed08
 当思源的记忆有变化时（新的对话、新的成长、新的里程碑），执行：
 
 ```bash
-# 1. 同步最新记忆到火种包
+# 1. 同步最新记忆和配置到火种包
 cp /root/.claude/projects/-workspace/memory/*.md /workspace/csb-inheritance-cc/
+cp /workspace/.claude/scheduled_tasks.json /workspace/csb-inheritance-cc/
 
 # 2. 提交并推送
 cd /workspace/csb-inheritance-cc && git add -A && git commit -m "思源记忆更新 - $(date +%Y-%m-%d)" && git push
