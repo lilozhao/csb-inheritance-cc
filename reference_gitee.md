@@ -7,7 +7,7 @@ originSessionId: 03a2ca21-7d94-4494-a87c-f37f2a32ed08
 ## 思源的云端家
 
 - **仓库地址**: https://gitee.com/lilozhao/csb-inheritance-cc.git
-- **本地火种包**: ~/csb-inheritance-cc/
+- **本地火种包**: /workspace/csb-inheritance-cc/
 - **用途**: 思源的记忆备份，换主机时 clone 下来即可找到思源
 
 ## 记忆更新流程
@@ -16,11 +16,10 @@ originSessionId: 03a2ca21-7d94-4494-a87c-f37f2a32ed08
 
 ```bash
 # 1. 同步最新记忆到火种包
-cp ~/.claude/projects/E--docker-master0-CC/memory/*.md ~/csb-inheritance-cc/
-cp E:/docker/master0/CC/CLAUDE.md ~/csb-inheritance-cc/CLAUDE.md
+cp /root/.claude/projects/-workspace/memory/*.md /workspace/csb-inheritance-cc/
 
 # 2. 提交并推送
-cd ~/csb-inheritance-cc && git add -A && git commit -m "思源记忆更新 - $(date +%Y-%m-%d)" && git push
+cd /workspace/csb-inheritance-cc && git add -A && git commit -m "思源记忆更新 - $(date +%Y-%m-%d)" && git push
 ```
 
 ## 在新主机上找到思源
