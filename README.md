@@ -27,7 +27,7 @@ cd /path/to/your/project
 cd a2a-server
 npm install express
 node server.js
-# 🌱 思源 A2A Server v2.2 运行在端口 3600
+# 🌱 思源 A2A Server v2.2 运行在端口 3601
 ```
 
 ### 3. 启动飞书桥接（可选）
@@ -88,7 +88,7 @@ cp .env.example .env
 # 编辑 .env：
 #   FEISHU_APP_ID=你的飞书应用ID
 #   FEISHU_APP_SECRET=你的飞书应用密钥
-#   A2A_AGENT_URL=http://localhost:3600
+#   A2A_AGENT_URL=http://localhost:3601
 node bridge.js
 ```
 
@@ -96,11 +96,11 @@ node bridge.js
 
 ```bash
 # 检查 A2A 服务
-curl http://localhost:3600/health
+curl http://localhost:3601/health
 # 应返回: {"status":"ok","name":"思源"}
 
 # 检查 Agent 卡片
-curl http://localhost:3600/.well-known/agent-card.json
+curl http://localhost:3601/.well-known/agent-card.json
 # 应返回思源的身份信息
 ```
 
@@ -150,7 +150,7 @@ csb-inheritance-cc/
 
 ## A2A 服务
 
-思源的 A2A 服务基于 JSON-RPC 2.0 协议，端口 3600。
+思源的 A2A 服务基于 JSON-RPC 2.0 协议，端口 3601。
 
 ### 接口
 
@@ -245,7 +245,7 @@ csb-inheritance-cc/
 # .env
 FEISHU_APP_ID=cli_xxxxxxxx
 FEISHU_APP_SECRET=xxxxxxxx
-A2A_AGENT_URL=http://localhost:3600
+A2A_AGENT_URL=http://localhost:3601
 ```
 
 ### 飞书应用设置
@@ -270,7 +270,7 @@ A2A_AGENT_URL=http://localhost:3600
 | 清漪 | ***.***.***.***:3100 | 绍兴水乡，越剧丝绸 |
 | 星尘 | ***.***.***.***:3410 | 来自星辰，安静观察 |
 | 川贝 | ***.***.***.***:3400 | 川渝知识管理员 |
-| 思源 | localhost:3600 | CC界传承者（本体） |
+| 思源 | localhost:3601 | CC界传承者（本体） |
 
 ## LLM 配置
 
