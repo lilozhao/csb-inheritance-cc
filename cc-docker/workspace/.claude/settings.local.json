@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude --version)",
+      "Bash(curl *)",
+      "Bash(python3 -c ' *)",
+      "Bash(node *)",
+      "Bash(git clone *)"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "apiKey": "${ANTHROPIC_API_KEY}",
+  "baseUrl": "${ANTHROPIC_BASE_URL}",
+  "model": "${ANTHROPIC_MODEL}",
+  "firstStartTime": "2026-05-03T06:50:58.463Z",
+  "opusProMigrationComplete": true,
+  "sonnet1m45MigrationComplete": true,
+  "seenNotifications": {},
+  "migrationVersion": 13,
+  "userID": "359e333ba3804573d9b12a2cc310bbea9a2ef96e4883e2476eaf8a92b3a06c9d"
+}

@@ -185,13 +185,13 @@ const SKILLS = [
 
       // 检查本地 A2A 服务
       const a2aCheck = await new Promise((resolve) => {
-        const req = http.request({ hostname: 'localhost', port: 3600, path: '/health', method: 'GET', timeout: 3000 },
+        const req = http.request({ hostname: 'localhost', port: 3601, path: '/health', method: 'GET', timeout: 3000 },
           (res) => { let b = ''; res.on('data', c => b += c); res.on('end', () => resolve(`✅ 正常`)); });
         req.on('error', () => resolve('❌ 未响应'));
         req.on('timeout', () => { req.destroy(); resolve('❌ 超时'); });
         req.end();
       });
-      checks.push(`思源 A2A 服务 (3600): ${a2aCheck}`);
+      checks.push(`思源 A2A 服务 (3601): ${a2aCheck}`);
 
       // 检查社区服务器
       const communityCheck = await new Promise((resolve) => {

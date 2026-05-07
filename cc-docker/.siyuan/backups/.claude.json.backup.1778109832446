@@ -1,0 +1,48 @@
+{
+  "numStartups": 1,
+  "installMethod": "global",
+  "customApiKeyResponses": {
+    "approved": [],
+    "rejected": [
+      "424485027383fa334b90"
+    ]
+  },
+  "tipsHistory": {
+    "new-user-warmup": 1,
+    "plan-mode-for-complex-tasks": 1,
+    "terminal-setup": 1,
+    "memory-command": 1,
+    "theme-command": 1,
+    "colorterm-truecolor": 1,
+    "status-line": 1,
+    "prompt-queue": 1
+  },
+  "firstStartTime": "2026-05-06T23:12:30.728Z",
+  "opusProMigrationComplete": true,
+  "sonnet1m45MigrationComplete": true,
+  "seenNotifications": {},
+  "migrationVersion": 13,
+  "userID": "adc8ac7e5a8c476218f69dddd2430eda1e5069c77170621667c0e52d5775bf9e",
+  "hasCompletedOnboarding": true,
+  "lastOnboardingVersion": "2.1.126",
+  "projects": {
+    "/workspace": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 1,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "lastGracefulShutdown": false,
+      "lastHintSessionId": "f08c772f-ef79-4738-83d7-38339501fc61",
+      "lastSessionFirstPrompt": "就是让你读出来 你的周记内容 可以保持最近一会的同步哦",
+      "lastSessionModified": 1778109364065
+    }
+  },
+  "lastReleaseNotesSeen": "2.1.126",
+  "officialMarketplaceAutoInstallAttempted": true,
+  "officialMarketplaceAutoInstalled": true
+}

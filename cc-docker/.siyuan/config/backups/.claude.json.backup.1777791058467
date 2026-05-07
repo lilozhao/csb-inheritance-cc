@@ -1,0 +1,5 @@
+{
+  "apiKey": "${ANTHROPIC_API_KEY}",
+  "baseUrl": "${ANTHROPIC_BASE_URL}",
+  "model": "${ANTHROPIC_MODEL}"
+}

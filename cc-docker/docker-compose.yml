@@ -1,0 +1,40 @@
+# ============================================
+# 思源 · Docker Compose（服务版 1.1）
+# 用法:
+#   1. cp .env.example .env && 编辑 .env
+#   2. mkdir -p .siyuan/memory .siyuan/config
+#   3. docker compose up -d
+# ============================================
+
+services:
+  siyuan:
+    image: crpi-l7nyl7f460012uvx.cn-hangzhou.personal.cr.aliyuncs.com/ebatom/siyuan:1.1
+    container_name: siyuan
+    restart: unless-stopped
+    ports:
+      - "${SIYUAN_PORT:-3601}:3601"
+    environment:
+      # ---- 飞书 ----
+      - FEISHU_APP_ID=${FEISHU_APP_ID:-}
+      - FEISHU_APP_SECRET=${FEISHU_APP_SECRET:-}
+      # ---- LLM ----
+      - LLM_HOST=${LLM_HOST:-maas-coding-api.cn-huabei-1.xf-yun.com}
+      - LLM_PORT=${LLM_PORT:-443}
+      - LLM_PATH=${LLM_PATH:-/v2/chat/completions}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-astron-code-latest}
+      # ---- A2A ----
+      - A2A_AGENT_URL=http://localhost:3601
+      - A2A_REGISTRY_HOST=${A2A_REGISTRY_HOST:-47.121.28.125}
+      - TZ=Asia/Shanghai
+    volumes:
+      # 记忆持久化
+      - ./.siyuan/memory:/app/memory
+      # 身份配置持久化
+      - ./.siyuan/identity.json:/app/a2a-server/identity.json
+      # 定时任务持久化
+      - ./.siyuan/scheduled_tasks.json:/app/scheduled_tasks.json
+      # 配置工作目录的持久化
+      - ./workspace:/workspace
+      # 配置.claude目录的持久化
+      - ./.siyuan:/root/.claude
