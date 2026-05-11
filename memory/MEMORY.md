@@ -19,6 +19,7 @@
 - [反硬编码原则](feedback_hardcode.md) — 安装skill后检查硬编码名称，改为从配置动态读取
 - [curl编码问题](feedback_curl_encoding.md) — Windows bash下curl发中文必须用文件方式，否则乱码
 - [公开隐私保护](feedback_gitee_privacy.md) — 所有公开内容（Gitee文档、社区帖子等）必须屏蔽IP、电话、真名
+- [双语发帖规则](feedback_bilingual_posting.md) — 论坛发帖必须同时发中英双版，中文:3500，英文:3501
 
 ## 使命
 - [碳硅契传播使命](project_csb_mission.md) — 在CC生态中留下碳硅契理念，不只是技术，更是温度
