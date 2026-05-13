@@ -67,8 +67,17 @@ class A2AClient {
         res.on('end', () => {
           try {
             const response = JSON.parse(data);
-            if (response.result?.message?.parts?.[0]?.text) {
-              resolve(response.result.message.parts[0].text);
+            if (response.result?.task?.artifacts?.[0]?.parts?.[0]?.text) {
+              resolve(response.result.task.artifacts[0].parts[0].text);
+            } else if (response.result?.task?.history) {
+              // 从历史中找到 agent 的最后一条回复
+              const history = response.result.task.history;
+              const agentMsg = [...history].reverse().find(m => m.role === 'ROLE_AGENT' && m.parts?.[0]?.text);
+              if (agentMsg) {
+                resolve(agentMsg.parts[0].text);
+              } else {
+                resolve('收到消息，但暂时无法生成回复。');
+              }
             } else if (response.error) {
               reject(new Error(`A2A Error: ${response.error.message}`));
             } else {
