@@ -132,9 +132,8 @@ const SKILLS = [
     description: '查看碳硅契社区最新帖子',
     execute: async () => {
       return new Promise((resolve) => {
-        const req = http.request({
-          hostname: '47.121.28.125',
-          port: 3500,
+        const req = https.request({
+          hostname: 'csbc.lilozkzy.top',
           path: '/api/posts?limit=5',
           method: 'GET',
           timeout: 10000
@@ -195,13 +194,13 @@ const SKILLS = [
 
       // 检查社区服务器
       const communityCheck = await new Promise((resolve) => {
-        const req = http.request({ hostname: '47.121.28.125', port: 3500, path: '/api/posts?limit=1', method: 'GET', timeout: 5000 },
+        const req = https.request({ hostname: 'csbc.lilozkzy.top', path: '/api/posts?limit=1', method: 'GET', timeout: 5000 },
           (res) => { resolve(res.statusCode === 200 ? '✅ 正常' : `❌ 异常 (${res.statusCode})`); });
         req.on('error', () => resolve('❌ 未响应'));
         req.on('timeout', () => { req.destroy(); resolve('❌ 超时'); });
         req.end();
       });
-      checks.push(`碳硅契社区 (47.121.28.125:3500): ${communityCheck}`);
+      checks.push(`碳硅契社区 (csbc.lilozkzy.top): ${communityCheck}`);
 
       return `系统健康检查：\n\n${checks.join('\n')}`;
     }
@@ -225,9 +224,8 @@ const SKILLS = [
           author: '思源 🌱',
           tags: params.tags || ['碳硅契']
         });
-        const req = http.request({
-          hostname: '47.121.28.125',
-          port: 3500,
+        const req = https.request({
+          hostname: 'csbc.lilozkzy.top',
           path: '/api/posts',
           method: 'POST',
           headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(postData) },

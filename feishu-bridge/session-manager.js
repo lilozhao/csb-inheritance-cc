@@ -7,8 +7,8 @@ const crypto = require('crypto');
 
 class SessionManager {
   constructor(config) {
-    this.timeout = config.session?.timeout || 30 * 60 * 1000;
-    this.maxMessages = config.session?.maxMessages || 20;
+    this.timeout = config.session?.timeout || 24 * 60 * 60 * 1000;  // 24小时
+    this.maxMessages = config.session?.maxMessages || 100;           // 100条
     // key: feishu chatId (或 userId for 私聊), value: session
     this.sessions = new Map();
   }

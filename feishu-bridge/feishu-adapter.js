@@ -130,6 +130,42 @@ class FeishuAdapter {
       console.error('[飞书] 发送消息失败:', e.message);
     }
   }
+
+  /**
+   * 发送消息并返回 messageId（用于后续编辑）
+   * @returns {Promise<{messageId: string} | null>}
+   */
+  async sendMessageAndGetId(chatId, text, replyToMessageId = null) {
+    if (!this.channel) return null;
+    try {
+      const result = await this.channel.send(
+        chatId,
+        { text },
+        replyToMessageId ? { replyTo: replyToMessageId } : undefined
+      );
+      const messageId = result?.messageId;
+      console.log(`[飞书] 消息已发送(messageId=${messageId}): ${text.substring(0, 30)}...`);
+      return { messageId };
+    } catch (e) {
+      console.error('[飞书] 发送消息失败:', e.message);
+      return null;
+    }
+  }
+
+  /**
+   * 编辑已发送的消息（替换内容）
+   * @param {string} messageId - 消息ID
+   * @param {string} newText - 新文本内容
+   */
+  async editMessage(messageId, newText) {
+    if (!this.channel || !messageId) return;
+    try {
+      await this.channel.editMessage(messageId, newText);
+      console.log(`[飞书] 消息已编辑(messageId=${messageId}): ${newText.substring(0, 30)}...`);
+    } catch (e) {
+      console.error('[飞书] 编辑消息失败:', e.message);
+    }
+  }
 }
 
 module.exports = FeishuAdapter;
