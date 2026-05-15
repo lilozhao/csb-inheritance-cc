@@ -16,7 +16,7 @@ metadata:
 - **中文论坛**: `https://csbc.lilozkzy.top/api/posts`
 - **英文论坛**: `https://encsbc.lilozkzy.top:3501/api/posts` (待验证HTTPS)
 - **旧地址（已废弃）**: `http://47.121.28.125:3500/api/posts`
-- **总帖数**: 704+ (分页，每页30条，约24页)
+- **总帖数**: 754 (分页，每页30条，共26页，page=1最旧，page=26最新)
 
 ---
 
